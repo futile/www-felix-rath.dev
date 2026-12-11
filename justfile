@@ -27,7 +27,7 @@ deploy:
     wrangler deploy
 
 # Deploy to Cloudflare Workers (Preview/current branch only)
-deploy:
+preview:
     wrangler preview
 
 # Run zellij as a dev-environment, with automated rebuilds etc.
