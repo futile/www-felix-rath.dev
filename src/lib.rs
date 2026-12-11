@@ -1,4 +1,4 @@
-use maud::{html, Markup, DOCTYPE};
+use maud::{DOCTYPE, Markup, html};
 use worker::*;
 
 fn main_page() -> Markup {
@@ -103,7 +103,39 @@ fn main_page() -> Markup {
                                         span .opacity-50 .invisible ."group-hover:visible" { " 🔗" }
                                     }
                                 }
-                                article #priceloop {
+                                article #cloudflare {
+                                    @let cloudflare_url = "https://cloudflare.com";
+                                    h3 .(sub_heading_size) .(sm_sub_heading_size) .(heading_color) {
+                                        a href=(cloudflare_url) target="_blank" {
+                                            "Systems Engineer | Cloudflare"
+                                            span .(sub2_heading_size) .(sm_sub2_heading_size) .(text_color) { "• Oct 2024 — Aug 2026" }
+                                        }
+                                    }
+                                    p .mt-4 {
+                                        "At "
+                                        a href=(cloudflare_url) target="_blank" .(link_color) { "Cloudflare" };
+                                        " I worked on the services behind the Gateway products, which included handling all connections and DNS requests coming through Cloudflare's WARP VPN world-wide."
+                                    }
+                                    p .mt-2 {
+                                        "As part of my work I:"
+                                        ul .list-disc .list-inside .ml-8 .mt-2 .space-y-2 {
+                                            li {
+                                                "Designed, implemented, released and monitored features deployed world-wide to "
+                                                a href="https://www.cloudflare.com/products/gateway/" target="_blank" .(link_color) { "services that handle millions of requests daily." }
+                                            }
+                                            li {
+                                                "Took over the main ownership of a backend service that was not as reliable as it should have been. Made it reliable by solving central architectural challenges while also keeping up new feature development."
+                                            }
+                                            li {
+                                                "Collaborated with teams and stakeholders across timezones to deliver features and resolve incidents in a fast-moving and fast-changing environment."
+                                            }
+                                            li {
+                                                "Worked with an ever-changing list of technologies, including, but not limited to: Rust, Go, Typescript, Kubernetes, Terraform, Docker, Grafana, Prometheus, Salt, Kibana, ClickHouse, PostgreSQL, many Cloudflare products, internal services and tooling and more."
+                                            }
+                                        }
+                                    }
+                                }
+                                article #priceloop .mt-12 {
                                     @let priceloop_url = "https://priceloop.ai";
                                     h3 .(sub_heading_size) .(sm_sub_heading_size) .(heading_color) {
                                         a href=(priceloop_url) target="_blank" {
@@ -112,7 +144,6 @@ fn main_page() -> Markup {
                                         }
                                     }
                                     p .mt-4 {
-                                        // TODO: Improve description a bit :/
                                         "At "
                                         a href=(priceloop_url) target="_blank" .(link_color) { "Priceloop" };
                                         ", I was responsible for frontend as well as backend development."
