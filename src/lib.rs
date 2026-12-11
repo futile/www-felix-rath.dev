@@ -1,4 +1,4 @@
-use maud::{html, Markup, DOCTYPE};
+use maud::{DOCTYPE, Markup, html};
 use worker::*;
 
 fn main_page() -> Markup {
@@ -103,7 +103,39 @@ fn main_page() -> Markup {
                                         span .opacity-50 .invisible ."group-hover:visible" { " 🔗" }
                                     }
                                 }
-                                article #priceloop {
+                                article #cloudflare {
+                                    @let cloudflare_url = "https://cloudflare.com";
+                                    h3 .(sub_heading_size) .(sm_sub_heading_size) .(heading_color) {
+                                        a href=(cloudflare_url) target="_blank" {
+                                            "Systems Engineer | Cloudflare"
+                                            span .(sub2_heading_size) .(sm_sub2_heading_size) .(text_color) { "• Oct 2024 — Aug 2026" }
+                                        }
+                                    }
+                                    p .mt-4 {
+                                        "At "
+                                        a href=(cloudflare_url) target="_blank" .(link_color) { "Cloudflare" };
+                                        " I worked on the services behind the Gateway products, which included handling all connections and DNS requests coming through Cloudflare's WARP VPN world-wide."
+                                    }
+                                    p .mt-2 {
+                                        "As part of my work I:"
+                                        ul .list-disc .list-inside .ml-8 .mt-2 .space-y-2 {
+                                            li {
+                                                "Designed, implemented, released and monitored features deployed world-wide to "
+                                                a href="https://www.cloudflare.com/products/gateway/" target="_blank" .(link_color) { "services that handle millions of requests daily." }
+                                            }
+                                            li {
+                                                "Took over the main ownership of a backend service that was not as reliable as it should have been. Made it reliable by solving central architectural challenges while also keeping up new feature development."
+                                            }
+                                            li {
+                                                "Collaborated with teams and stakeholders across timezones to deliver features and resolve incidents in a fast-moving and fast-changing environment."
+                                            }
+                                            li {
+                                                "Worked with an ever-changing list of technologies, including, but not limited to: Rust, Go, Typescript, Kubernetes, Terraform, Docker, Grafana, Prometheus, Salt, Kibana, ClickHouse, PostgreSQL, many Cloudflare products, internal services and tooling and more."
+                                            }
+                                        }
+                                    }
+                                }
+                                article #priceloop .mt-12 {
                                     @let priceloop_url = "https://priceloop.ai";
                                     h3 .(sub_heading_size) .(sm_sub_heading_size) .(heading_color) {
                                         a href=(priceloop_url) target="_blank" {
@@ -112,7 +144,6 @@ fn main_page() -> Markup {
                                         }
                                     }
                                     p .mt-4 {
-                                        // TODO: Improve description a bit :/
                                         "At "
                                         a href=(priceloop_url) target="_blank" .(link_color) { "Priceloop" };
                                         ", I was responsible for frontend as well as backend development."
@@ -260,7 +291,7 @@ fn contact_icons() -> Markup {
                 path fill=(icon_color) d="M433 179.1c0-97.2-63.7-125.7-63.7-125.7-62.5-28.7-228.6-28.4-290.5 0 0 0-63.7 28.5-63.7 125.7 0 115.7-6.6 259.4 105.6 289.1 40.5 10.7 75.3 13 103.3 11.4 50.8-2.8 79.3-18.1 79.3-18.1l-1.7-36.9s-36.3 11.4-77.1 10.1c-40.4-1.4-83-4.4-89.6-54a102.5 102.5 0 0 1 -.9-13.9c85.6 20.9 158.7 9.1 178.8 6.7 56.1-6.7 105-41.3 111.2-72.9 9.8-49.8 9-121.5 9-121.5zm-75.1 125.2h-46.6v-114.2c0-49.7-64-51.6-64 6.9v62.5h-46.3V197c0-58.5-64-56.6-64-6.9v114.2H90.2c0-122.1-5.2-147.9 18.4-175 25.9-28.9 79.8-30.8 103.8 6.1l11.6 19.5 11.6-19.5c24.1-37.1 78.1-34.8 103.8-6.1 23.7 27.3 18.4 53 18.4 175z";
             }
         }
-        a href="mailto:felixm.rath@gmail.com" target="_blank" title="Email Address" {
+        a href="mailto:felixm.rath@gmail.com" title="Email Address" {
             // icon: fontawesome.com -> square-envelope
             svg .(icon_width) xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" {
                 path fill=(icon_color) d="M64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zM218 271.7L64.2 172.4C66 156.4 79.5 144 96 144H352c16.5 0 30 12.4 31.8 28.4L230 271.7c-1.8 1.2-3.9 1.8-6 1.8s-4.2-.6-6-1.8zm29.4 26.9L384 210.4V336c0 17.7-14.3 32-32 32H96c-17.7 0-32-14.3-32-32V210.4l136.6 88.2c7 4.5 15.1 6.9 23.4 6.9s16.4-2.4 23.4-6.9z";
