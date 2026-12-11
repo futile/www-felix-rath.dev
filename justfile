@@ -26,6 +26,10 @@ upgrade-cargo-deps:
 deploy:
     wrangler deploy
 
+# Deploy to Cloudflare Workers (Preview/current branch only)
+deploy:
+    wrangler preview
+
 # Run zellij as a dev-environment, with automated rebuilds etc.
 dev-zellij:
     zellij --session "www-felix-rath-dot-dev" --new-session-with-layout "support/zellij-dev-layout.kdl" options --session-serialization=false
